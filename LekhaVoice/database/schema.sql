@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS customers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  phone TEXT
+);
+CREATE TABLE IF NOT EXISTS transactions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  date TEXT NOT NULL,
+  type TEXT NOT NULL CHECK (type IN ('sale','expense','credit','payment','purchase')),
+  item TEXT NOT NULL,
+  amount REAL NOT NULL CHECK (amount > 0),
+  qty REAL,
+  unit TEXT,
+  customer_id INTEGER REFERENCES customers(id),
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  qty REAL NOT NULL DEFAULT 0,
+  unit TEXT DEFAULT 'kg',
+  low_threshold REAL NOT NULL DEFAULT 5
+);
+CREATE INDEX IF NOT EXISTS idx_tx_date ON transactions(date);

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2a4a">
+<title>LekhaVoice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <section class="hero">
+    <div class="brand"><svg class="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#f0a90f"/><rect x="12" y="6" width="8" height="13" rx="4" fill="#1b2a4a"/><path d="M8 15a8 8 0 0016 0M16 23v4" fill="none" stroke="#1b2a4a" stroke-width="2.2" stroke-linecap="round"/></svg><span>LekhaVoice</span></div>
+    <div class="pitch">
+      <h1>Your Business.<br>Your Language.<br>Your Voice.</h1>
+      <p class="te">మీ వ్యాపారం. మీ భాష. మీ గొంతు.</p>
+      <ul>
+        <li>Say a sale, an expense or a credit in Telugu, Hindi, English, or a mix of them.</li>
+        <li>Ask “How much did I earn today?” and hear the answer from your own records.</li>
+        <li>Nothing is saved until you say yes.</li>
+      </ul>
+    </div>
+    <p class="foot">Voice works in Telugu, English, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati and Punjabi.</p>
+  </section>
+  <section class="formside">
+    <form id="loginForm">
+      <h2 id="formTitle">Sign in</h2>
+      <p class="sub" id="formSub">Open your shop’s khata.</p>
+      <div id="regFields" hidden>
+        <label>Your name<input id="rName" autocomplete="name"></label>
+        <label>Shop name<input id="rShop" autocomplete="organization"></label>
+      </div>
+      <label>Mobile number<input id="phone" inputmode="numeric" maxlength="10" autocomplete="username" placeholder="10 digits"></label>
+      <label>PIN<input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="4 to 6 digits"></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn primary" id="go">Sign in</button>
+      <button type="button" class="btn ghost" id="demo">Open the demo shop</button>
+      <p class="switch"><span id="swText">New shopkeeper?</span> <a href="#" id="swLink">Create an account</a></p>
+    </form>
+  </section>
+</div>
+
+<div id="app" hidden>
+  <aside class="side">
+    <div class="brand"><svg class="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#f0a90f"/><rect x="12" y="6" width="8" height="13" rx="4" fill="#1b2a4a"/><path d="M8 15a8 8 0 0016 0M16 23v4" fill="none" stroke="#1b2a4a" stroke-width="2.2" stroke-linecap="round"/></svg><span>LekhaVoice</span></div>
+    <nav id="sidenav"></nav>
+    <div class="who"><b id="uName"></b><small id="uShop"></small><button id="logout"></button></div>
+  </aside>
+  <div class="body">
+    <header class="top">
+      <div class="brand m"><svg class="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#f0a90f"/><rect x="12" y="6" width="8" height="13" rx="4" fill="#1b2a4a"/><path d="M8 15a8 8 0 0016 0M16 23v4" fill="none" stroke="#1b2a4a" stroke-width="2.2" stroke-linecap="round"/></svg><span>LekhaVoice</span></div>
+      <div class="shopname" id="shopTop"></div>
+      <div class="tools">
+        <label class="lg">Voice language<select id="lang"></select></label>
+        <button class="speak" id="micTop"></button>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
+  <nav class="bottom" id="botnav"></nav>
+  <button id="mic" aria-label="Speak"></button>
+</div>
+
+<section id="sheet" aria-live="polite">
+  <div class="panel">
+    <button id="close" aria-label="Close">✕</button>
+    <div id="orb"><span></span></div>
+    <p id="status">Tap the mic and speak</p>
+    <p id="transcript"></p>
+    <div id="result"></div>
+    <div class="typed">
+      <input id="typed" placeholder="Or type it, for example: sold rice 2000" autocomplete="off">
+      <button id="send" class="btn ok">Send</button>
+      <button id="again" class="btn" aria-label="Speak again"></button>
+    </div>
+  </div>
+</section>
+<script src="/script.js"></script>
+</body>
+</html>
